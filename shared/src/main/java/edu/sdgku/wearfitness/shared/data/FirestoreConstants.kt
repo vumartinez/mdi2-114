@@ -1,6 +1,6 @@
 package edu.sdgku.wearfitness.shared.data
 
-internal object FirestoreConstants {
+object FirestoreConstants {
     const val FITNESS_COLLECTION = "fitnessData"
     const val DEMO_USER_DOCUMENT = "demo-user"
     const val FIELD_DAILY_GOAL = "dailyGoal"
