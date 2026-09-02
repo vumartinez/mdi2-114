@@ -11,6 +11,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import edu.sdgku.wearfitness.sendStepsGoalToWatch
 import edu.sdgku.wearfitness.shared.data.FirebaseRepository
+import edu.sdgku.wearfitness.shared.model.FitnessData
 
 @Composable
 fun PhoneCompanionApp(
@@ -20,10 +21,12 @@ fun PhoneCompanionApp(
     val context = LocalContext.current
     var stepsGoal by remember { mutableIntStateOf(10000) }
     var sendStatus by remember { mutableStateOf("Not sent") }
+    var cloudData by remember { mutableStateOf<FitnessData?>(null) }
 
     DisposableEffect(repository) {
         val listenerRegistration = repository.listenToFitnessData(
             onDataChanged = { fitnessData ->
+                cloudData = fitnessData
                 stepsGoal = fitnessData.dailyGoal.toInt()
                 sendStatus = "Goal received from Firebase: $stepsGoal"
             },
@@ -65,10 +68,11 @@ fun PhoneCompanionApp(
             stepsGoal = stepsGoal,
             sendStatus = sendStatus,
             layoutLabel = layoutLabel,
+            cloudData = cloudData,
             onDecrease = onDecrease,
             onIncrease = onIncrease,
             onSendToWatch = onSendToWatch,
-            onSaveToFirebase = onSaveToFirebase
+            onSaveToFirebase = onSaveToFirebase,
         )
     } else {
         CompactDashboard(
