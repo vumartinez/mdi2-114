@@ -22,7 +22,8 @@ fun WideDashboard(
     onIncrease: () -> Unit,
     onSendToWatch: () -> Unit,
     onSaveToFirebase: () -> Unit,
-    extraEditorContent: @Composable () -> Unit = {}
+    extraEditorContent: @Composable () -> Unit = {},
+    onGoalDropped: (Int) -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -47,7 +48,8 @@ fun WideDashboard(
                 onSendToWatch = onSendToWatch,
                 onSaveToFirebase = onSaveToFirebase,
                 modifier = Modifier.weight(0.55f),
-                extraContent = extraEditorContent
+                extraContent = extraEditorContent,
+                onGoalDropped = onGoalDropped
             )
             VerticalDivider()
             DashboardInfoPane(

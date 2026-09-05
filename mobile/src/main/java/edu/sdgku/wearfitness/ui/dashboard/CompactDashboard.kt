@@ -35,7 +35,8 @@ fun CompactDashboard(
             onDecrease = onDecrease,
             onIncrease = onIncrease,
             onSendToWatch = onSendToWatch,
-            onSaveToFirebase = onSaveToFirebase
+            onSaveToFirebase = onSaveToFirebase,
+            onGoalDropped = null
         )
     }
 }
