@@ -10,12 +10,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
+import edu.sdgku.wearfitness.R
 
 @Composable
 fun GoalPresetRow(modifier: Modifier = Modifier) {
     Column(modifier = modifier) {
         Text(
-            text = "Drag a preset onto the goal (long-press, then move)",
+            text = stringResource(R.string.drag_presets_hint),
             style = MaterialTheme.typography.bodySmall
         )
         Spacer(modifier = Modifier.height(8.dp))

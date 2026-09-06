@@ -12,6 +12,21 @@ import androidx.compose.ui.platform.LocalContext
 import edu.sdgku.wearfitness.sendStepsGoalToWatch
 import edu.sdgku.wearfitness.shared.data.FirebaseRepository
 import edu.sdgku.wearfitness.shared.model.FitnessData
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import edu.sdgku.wearfitness.R
 
 @Composable
 fun PhoneCompanionApp(
@@ -69,28 +84,48 @@ fun PhoneCompanionApp(
 
     val layoutLabel = widthSizeClass.label()
 
-    if (widthSizeClass.isWide()) {
-        WideDashboard(
-            stepsGoal = stepsGoal,
-            sendStatus = sendStatus,
-            layoutLabel = layoutLabel,
-            cloudData = cloudData,
-            onDecrease = onDecrease,
-            onIncrease = onIncrease,
-            onSendToWatch = onSendToWatch,
-            onSaveToFirebase = onSaveToFirebase,
-            extraEditorContent = { GoalPresetRow() },
-            onGoalDropped = onGoalDropped
-        )
-    } else {
-        CompactDashboard(
-            stepsGoal = stepsGoal,
-            sendStatus = sendStatus,
-            layoutLabel = layoutLabel,
-            onDecrease = onDecrease,
-            onIncrease = onIncrease,
-            onSendToWatch = onSendToWatch,
-            onSaveToFirebase = onSaveToFirebase
-        )
+    @OptIn(ExperimentalMaterial3Api::class)
+    Scaffold(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing),
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    Text(
+                        text = widthSizeClass.label(),
+                        modifier = Modifier.padding(end = 16.dp)
+                    )
+                }
+            )
+        }
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            if (widthSizeClass.isWide()) {
+                WideDashboard(
+                    stepsGoal = stepsGoal,
+                    sendStatus = sendStatus,
+                    layoutLabel = layoutLabel,
+                    cloudData = cloudData,
+                    onDecrease = onDecrease,
+                    onIncrease = onIncrease,
+                    onSendToWatch = onSendToWatch,
+                    onSaveToFirebase = onSaveToFirebase,
+                    extraEditorContent = { GoalPresetRow() },
+                    onGoalDropped = onGoalDropped
+                )
+            } else {
+                CompactDashboard(
+                    stepsGoal = stepsGoal,
+                    sendStatus = sendStatus,
+                    layoutLabel = layoutLabel,
+                    onDecrease = onDecrease,
+                    onIncrease = onIncrease,
+                    onSendToWatch = onSendToWatch,
+                    onSaveToFirebase = onSaveToFirebase
+                )
+            }
+        }
     }
 }

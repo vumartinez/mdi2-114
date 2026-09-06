@@ -14,6 +14,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import edu.sdgku.wearfitness.shared.model.FitnessData
+import androidx.compose.ui.res.stringResource
+import edu.sdgku.wearfitness.R
 
 @Composable
 fun DashboardInfoPane(
@@ -34,7 +36,7 @@ fun DashboardInfoPane(
             verticalArrangement = Arrangement.Top
         ) {
             Text(
-                text = "Cloud document",
+                text = stringResource(R.string.cloud_document),
                 style = MaterialTheme.typography.titleLarge
             )
             Text(
